@@ -1,0 +1,13 @@
+.env
+.env.*
+*.key
+*.pem
+src/
+tests/
+.github/
+.vscode/
+*.config.js
+*.config.ts
+node_modules/
+coverage/
+*.log
