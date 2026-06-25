@@ -1,4 +1,6 @@
-import { Server } from "./presentation/server.js";
+import { envs } from "./config/env.plugin";
+import { Server } from "./presentation/server";
+import 'dotenv/config'
 
 ( async () => {
     main();
@@ -6,7 +8,8 @@ import { Server } from "./presentation/server.js";
 
 
 function main () {
-    Server.start();
+    // Server.start();
+    console.log(envs);
 }
 
 

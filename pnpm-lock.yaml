@@ -210,6 +210,12 @@ importers:
       cron:
         specifier: 2.4.3
         version: 2.4.3
+      dotenv:
+        specifier: 16.3.1
+        version: 16.3.1
+      env-var:
+        specifier: 7.4.0
+        version: 7.4.0
     devDependencies:
       '@types/node':
         specifier: 25.9.1
@@ -399,6 +405,14 @@ packages:
   cron@2.4.3:
     resolution: {integrity: sha512-YBvExkQYF7w0PxyeFLRyr817YVDhGxaCi5/uRRMqa4aWD3IFKRd+uNbpW1VWMdqQy8PZ7CElc+accXJcauPKzQ==}
 
+  dotenv@16.3.1:
+    resolution: {integrity: sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ==}
+    engines: {node: '>=12'}
+
+  env-var@7.4.0:
+    resolution: {integrity: sha512-iUNd+W90mf1tJKRJpicrlMKhhvP3voUf84mEdjn4q09rZqj17l89iaQHVd3KKXcEDfvZ+TWLWY3qJrLb2aHl3Q==}
+    engines: {node: '>=10'}
+
   esbuild@0.28.0:
     resolution: {integrity: sha512-sNR9MHpXSUV/XB4zmsFKN+QgVG82Cc7+/aaxJ8Adi8hyOac+EXptIp45QBPaVyX3N70664wRbTcLTOemCAnyqw==}
     engines: {node: '>=18'}
@@ -550,6 +564,10 @@ snapshots:
     dependencies:
       '@types/luxon': 3.3.8
       luxon: 3.3.0
+
+  dotenv@16.3.1: {}
+
+  env-var@7.4.0: {}
 
   esbuild@0.28.0:
     optionalDependencies:
