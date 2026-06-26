@@ -1,4 +1,4 @@
-import { LogEntity, LogSeverityLevel } from '../../entities/log.entity';
+import { LogEntity, LogSeverityLevel, LogEntityOptions } from '../../entities/log.entity';
 import { LogRepository } from '../../repository/log.repository';
 
 interface CheckServiceUseCase {
@@ -24,14 +24,23 @@ export class CheckService implements CheckServiceUseCase{
                 throw new Error(`Error on check service ${ url }`);
             }
 
-            const log = new LogEntity(`Service ${url} working`, LogSeverityLevel.low,)
+            const option: LogEntityOptions = {
+                message:`Service ${url} working`,
+                level: LogSeverityLevel.low,
+                origin: 'check-service.ts'
+            }
+            const log = new LogEntity(option);
             this.logRepository.saveLogs(log);
             this.sucessCallback && this.sucessCallback();
             return true;
         } catch (error) {
-            
             const errorMessage = `${url} is not OK. ${error}`
-            const log =  new LogEntity(errorMessage, LogSeverityLevel.high);
+            const option: LogEntityOptions = {
+                message: errorMessage,
+                level: LogSeverityLevel.high,
+                origin: 'check-service.ts'
+            }
+            const log =  new LogEntity(option);
             this.logRepository.saveLogs(log);
             this.errorCallback && this.errorCallback(`${errorMessage}`);
             return false;   
